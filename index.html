@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickSpy - Fake News Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #0d47a1;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .container {
+            width: 60%;
+            margin: auto;
+            margin-top: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #90caf9;
+            border-radius: 8px;
+            outline: none;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #1976d2;
+            color: white;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0d47a1;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .true {
+            color: green;
+        }
+        .false {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    ClickSpy - Fake News Detection Tool
+</header>
+
+<div class="container">
+    <h2>Enter the News Text Below:</h2>
+    <textarea id="newsInput" placeholder="Paste or type any news text here..."></textarea>
+    <button onclick="detectFakeNews()">Check News Authenticity</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function detectFakeNews() {
+        let text = document.getElementById("newsInput").value.trim();
+        let resultBox = document.getElementById("result");
+
+        if (text === "") {
+            resultBox.innerHTML = "Please enter some news text!";
+            resultBox.className = "";
+            return;
+        }
+
+        let fakeWords = ["shocking", "breaking", "click here", "miracle", "rumor", "leaked"];
+        let isFake = fakeWords.some(word => text.toLowerCase().includes(word.toLowerCase()));
+
+        if (isFake) {
+            resultBox.innerHTML = "False ❌ (This news is likely FAKE)";
+            resultBox.className = "false";
+        } else {
+            resultBox.innerHTML = "True ✔️ (This news seems REAL)";
+            resultBox.className = "true";
+        }
+    }
+</script>
+
+</body>
+</html>
